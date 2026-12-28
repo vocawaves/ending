@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
     <meta charset="UTF-8">
@@ -22,12 +22,33 @@
     <meta name="twitter:card" content="summary_large_image">
     {%- endif %}
 
-    {%- if noindex %}
+    {%- if not noindex %}
+    <link rel="canonical" href="https://vocawaves.org{{ page.url }}">
+    {%- else %}
     <meta name="robots" content="noindex">
     {%- endif %}
 
-    {%- if favicon %}
-    <link rel="icon" href="{{ favicon }}">
+    <link rel="icon" href="{{ favicon or '/favicon.ico' }}">
+
+    {%- if page.url == "/" %}
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "VOCAWAVES",
+            "url": "https://vocawaves.org/",
+            "logo": "https://vocawaves.org/assets/img/vocawave-icon.webp",
+            "email": "contact@vocawaves.org",
+            "description": "{{ description }}",
+            "foundingDate": "2021-10",
+            "dissolutionDate": "2025-06-03",
+            "sameAs": [
+                {%- for social in socials %}
+                "{{ social.url }}"{% if not loop.last %},{% endif %}
+                {%- endfor %}
+            ]
+        }
+    </script>
     {%- endif %}
 
     <meta name="theme-color" content="{{ themeColor or '#8350d1' }}">
@@ -64,18 +85,22 @@
             text-align: center;
         }
 
-        _:-ms-fullscreen, :root .ie-warning h1,
         _:-ms-fullscreen, :root .ie-warning p {
             max-width: 40rem;
             margin: 0 auto 1rem;
             font-family: Arial, sans-serif;
+        }
+
+        _:-ms-fullscreen, :root .ie-warning-title {
+            font-size: 2rem;
+            font-weight: 700;
         }
     </style>
 </head>
 
 <body>
 <div class="ie-warning" role="alert">
-    <h1>This browser isn't supported</h1>
+    <p class="ie-warning-title">This browser isn't supported</p>
     <p>Please open vocawaves.org in a current version of Chrome, Edge, Firefox or Safari.</p>
 </div>
 {{ content | safe }}

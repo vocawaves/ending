@@ -29,6 +29,6 @@ noindex: true
             document.querySelector('.notfound').replaceWith(document.getElementById('uk-notfound').content);
             document.title = 'Page not found | VOCA-UK';
             document.querySelector('meta[name="theme-color"]').content = '#1ebab0';
-            document.head.insertAdjacentHTML('beforeend', '<link rel="icon" href="/assets/img/vocauk/favicon.ico">');
+            document.querySelector('link[rel="icon"]').href = '/assets/img/vocauk/favicon.ico';
         }
     </script>
